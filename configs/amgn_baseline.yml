@@ -1,0 +1,35 @@
+MODEL:
+  NAME: 'resnet50'
+  PRETRAIN_CHOICE: 'imagenet'
+  LAST_STRIDE: 1  # ResNet最后一步步长设为1，保留更多空间特征
+
+INPUT:
+  SIZE_TRAIN: [384, 128] # 高, 宽
+  SIZE_TEST: [384, 128]
+  PROB: 0.5 # 随机翻转概率
+  PADDING: 10
+
+DATASETS:
+  NAMES: ('market1501')
+  ROOT_DIR: '/home/deeplearn1ng/PyCharmMiscProject/DataSets/Market-1501-v15.09.15'
+
+DATALOADER:
+  NUM_WORKERS: 16
+  SAMPLER: 'softmax_triplet'
+  NUM_INSTANCE: 4 # 每个ID选几张图
+  BATCH_SIZE: 64
+
+SOLVER:
+  OPTIMIZER_NAME: 'Adam'
+  MAX_EPOCHS: 200
+  BASE_LR: 0.00035
+  WEIGHT_DECAY: 0.0005
+  BIAS_LR_FACTOR: 1
+  STEPS: [40, 70]
+  GAMMA: 0.1
+  WARMUP_FACTOR: 0.01
+  WARMUP_EPOCHS: 10
+  MARGIN: 0.3 # Triplet Loss Margin
+  BG_LOSS_WEIGHT: 0.07
+
+OUTPUT_DIR: './logs/Remark_4'
